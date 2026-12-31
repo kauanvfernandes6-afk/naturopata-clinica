@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naturopatia Clínica (600h) | Instituto Essence - Conceição Veloso</title>
+  <style>
+    :root {
+      --olive-dark: #2C3625;
+      --olive-main: #4A5D3F;
+      --olive-light: #EBF0E8;
+      --gold-main: #C5A059;
+      --gold-light: #F7F1E3;
+      --gold-dark: #9E7B36;
+      --bg-cream: #FAF8F5;
+      --text-dark: #1F241C;
+      --text-muted: #5A6255;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.25;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Barra Superior */
+    .top-bar {
+      background: var(--olive-dark);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 10px 15px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+    }
+
+    /* Cabeçalho */
+    header {
+      background: var(--white);
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(74, 93, 63, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand span { color: var(--gold-main); }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: var(--white);
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(197, 160, 89, 0.3);
+      text-align: center;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(197, 160, 89, 0.45);
+    }
+
+    .btn-sm { padding: 10px 22px; font-size: 0.85rem; }
+
+    /* Hero / Capa */
+    .hero {
+      background: radial-gradient(circle at top right, #3A4930, var(--olive-dark));
+      color: var(--white);
+      padding: 85px 0;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(197, 160, 89, 0.18);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-light);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      max-width: 860px;
+      margin: 0 auto 20px;
+      color: var(--white);
+    }
+
+    .hero h1 em {
+      color: var(--gold-main);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #DCE3D7;
+      max-width: 710px;
+      margin: 0 auto 34px;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 38px;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+    }
+
+    /* Seções Gerais */
+    section { padding: 75px 0; }
+
+    .section-title {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 50px;
+    }
+
+    .section-title .eyebrow {
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+      color: var(--olive-dark);
+    }
+
+    /* Cards Diferenciais */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid rgba(74, 93, 63, 0.12);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      color: var(--olive-dark);
+      margin-bottom: 12px;
+    }
+
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* Módulos */
+    .module-item {
+      background: var(--white);
+      border: 1px solid rgba(74, 93, 63, 0.15);
+      border-left: 5px solid var(--gold-main);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 16px;
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .module-header h3 {
+      font-size: 1.35rem;
+      color: var(--olive-dark);
+    }
+
+    .hours-tag {
+      background: var(--olive-light);
+      color: var(--olive-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .module-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Mentora */
+    .mentor-box {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 45px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+    }
+
+    .mentor-box h2 {
+      font-size: 2.3rem;
+      color: var(--olive-dark);
+      margin-top: 6px;
+    }
+
+    .credentials-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .cred-pill {
+      background: var(--gold-light);
+      color: var(--olive-dark);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .mentor-box p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    /* Oferta */
+    .offer-section {
+      background: var(--olive-dark);
+      color: var(--white);
+    }
+
+    .offer-section .section-title h2 { color: var(--white); }
+    .offer-section .section-title .eyebrow { color: var(--gold-main); }
+
+    .offer-card {
+      background: var(--white);
+      color: var(--text-dark);
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 24px;
+      padding: 45px 35px;
+      text-align: center;
+      border: 2px solid var(--gold-main);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .offer-badge {
+      display: inline-block;
+      background: var(--olive-light);
+      color: var(--olive-dark);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 16px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .main-price {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin: 4px 0;
+    }
+
+    .installments {
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 26px;
+    }
+
+    .offer-list {
+      list-style: none;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto 32px;
+    }
+
+    .offer-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #EEE;
+      font-size: 0.95rem;
+    }
+
+    .guarantee-note {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--white);
+      border: 1px solid rgba(74, 93, 63, 0.15);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 20px 24px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--olive-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .faq-answer {
+      padding: 0 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .faq-item.active .faq-answer { display: block; }
+    .faq-item.active .faq-icon { transform: rotate(45deg); }
+    .faq-icon { font-size: 1.3rem; color: var(--gold-dark); transition: transform 0.2s; }
+
+    /* Rodapé */
+    footer {
+      background: #1D2418;
+      color: #B8C2B2;
+      padding: 50px 0 30px;
+      font-size: 0.85rem;
+    }
+
+    .legal-box {
+      background: rgba(255,255,255,0.04);
+      padding: 22px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      line-height: 1.65;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .mentor-box { padding: 28px 22px; }
+      .offer-card { padding: 35px 20px; }
+      .hero { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Destaque -->
+  <div class="top-bar">
+    Turma Fundadora &bull; Condição Especial + Mentoria Individual para os 10 Primeiros Inscritos
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">Instituto <span>Essence</span></a>
+      <a href="#investimento" class="btn btn-sm">Garantir Vaga</a>
+    </div>
+  </header>
+
+  <!-- Seção Principal -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Formação Livre &bull; 600 Horas Online + Encontros ao Vivo</span>
+      <h1>Formação Completa em <em>Naturopatia Clínica</em>: do zero ao atendimento com segurança</h1>
+      <p>Aprenda a cuidar do ser humano de forma integral, unindo Fitoterapia, Aromaterapia, Trofoterapia e Escuta Emocional com acompanhamento ao vivo de Conceição Veloso.</p>
+      <a href="#investimento" class="btn">Quero entrar na Turma Fundadora</a>
+      <div class="hero-highlights">
+        <span>&#10003; Certificação Livre de 600h</span>
+        <span>&#10003; Encontros Quinzenais ao Vivo</span>
+        <span>&#10003; 24 Meses de Acesso na Nutror</span>
+        <span>&#10003; Ideal para Iniciantes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Para quem é esta formação</span>
+        <h2>Construa uma atuação terapêutica ética, profunda e estruturada</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Comece do Absoluto Zero</h3>
+          <p>Didática passo a passo pensada para iniciantes que sentem o chamado para trabalhar com saúde natural, mas têm medo de não saber conduzir um atendimento.</p>
+        </div>
+        <div class="card">
+          <h3>Visão Corpo e Mente</h3>
+          <p>Muito além de receitas prontas: você aprenderá a investigar as raízes emocionais e os hábitos de vida por trás de cada desequilíbrio físico.</p>
+        </div>
+        <div class="card">
+          <h3>Prática com Supervisão</h3>
+          <p>Participe de encontros quinzenais ao vivo para tirar dúvidas e discutir estudos de caso clínicos reais e fictícios direto com a ministrante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grade Curricular -->
+  <section style="background: var(--olive-light);">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Grade Curricular &bull; 600 Horas</span>
+        <h2>O que você vai dominar nos 5 Módulos</h2>
+      </div>
+
+      <div class="module-item">
+        <div class="module-header">
+          <h3>Módulo 1: Fundamentos, História e Ética na Naturopatia</h3>
+          <span class="hours-tag">80 horas</span>
+        </div>
+        <p>Paradigma vitalista, legislação das PICS no Brasil, limites éticos de atuação do terapeuta naturopata e construção completa da Anamnese Naturopática.</p>
+      </div>
+
+      <div class="module-item">
+        <div class="module-header">
+          <h3>Módulo 2: Bases Biológicas e Psicossomática Integral</h3>
+          <span class="hours-tag">100 horas</span>
+        </div>
+        <p>Anatomia e fisiologia aplicada (sistemas digestório, nervoso, endócrino e imunológico), leitura emocional dos sintomas e escuta terapêutica acolhedora.</p>
+      </div>
+
+      <div class="module-item">
+        <div class="module-header">
+          <h3>Módulo 3: Recursos Terapêuticos Naturais</h3>
+          <span class="hours-tag">260 horas</span>
+        </div>
+        <p>Fitoterapia e Plantas Medicinais (60h) &bull; Aromaterapia Clínica e Emocional (60h) &bull; Trofoterapia e Alimentação Vital (60h) &bull; Hidroterapia e Geoterapia (40h) &bull; Técnicas de Relaxamento e Automassagem (40h).</p>
+      </div>
+
+      <div class="module-item">
+        <div class="module-header">
+          <h3>Módulo 4: Prática Clínica Supervisionada e Estudo de Casos</h3>
+          <span class="hours-tag">100 horas</span>
+        </div>
+        <p>Montagem de protocolos naturais integrados, atendimentos práticos supervisionados, entrega de relatórios de evolução e Trabalho de Conclusão de Curso.</p>
+      </div>
+
+      <div class="module-item">
+        <div class="module-header">
+          <h3>Módulo 5: Gestão de Consultório e Carreira Terapêutica</h3>
+          <span class="hours-tag">60 horas</span>
+        </div>
+        <p>Estruturação do consultório presencial e online, formalização (MEI e CBO 3221-25), precificação de sessões e marketing ético para conquistar seus primeiros clientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentora -->
+  <section>
+    <div class="container">
+      <div class="mentor-box">
+        <div>
+          <span class="eyebrow" style="color: var(--gold-dark); font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">Sua Mentora</span>
+          <h2>Conceição Veloso</h2>
+          <div class="credentials-list">
+            <span class="cred-pill">Naturóloga</span>
+            <span class="cred-pill">Naturopata</span>
+            <span class="cred-pill">Psicanalista</span>
+            <span class="cred-pill">Massoterapeuta</span>
+            <span class="cred-pill">Acadêmica de Nutrição</span>
+          </div>
+          <p>
+            Idealizadora do <strong>Instituto Essence</strong>, Conceição Veloso reúne formação superior em Naturologia, vivência clínica em Psicanálise e Massoterapia e formação acadêmica em andamento na área de Nutrição.
+          </p>
+          <p>
+            Sua metodologia une o rigor técnico da ciência e da ética terapêutica à sensibilidade do acolhimento humano, preparando novos terapeutas para atuarem com segurança, responsabilidade e propósito.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oferta -->
+  <section id="investimento" class="offer-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Inscrições Abertas</span>
+        <h2>Condição Exclusiva &bull; Turma Fundadora</h2>
+      </div>
+
+      <div class="offer-card">
+        <span class="offer-badge">Vagas Limitadas</span>
+        <p class="old-price">De R$ 1.497,00 por</p>
+        <div class="main-price">R$ 797,00</div>
+        <p class="installments">ou em até 12x de R$ 79,90 no cartão via Eduzz</p>
+
+        <ul class="offer-list">
+          <li>&#10004; <strong>Formação Completa de 600h</strong> (Aulas + Apostilas PDF)</li>
+          <li>&#10004; <strong>Encontros Quinzenais ao Vivo</strong> de Supervisão</li>
+          <li>&#10004; <strong>24 Meses de Acesso</strong> na Plataforma Nutror</li>
+          <li>&#10004; <strong>Bônus 1:</strong> Ficha de Anamnese Naturopática Editável</li>
+          <li>&#10004; <strong>Bônus 2 (10 Primeiros):</strong> Mentoria Individual de Carreira (30 min ao vivo com Conceição Veloso)</li>
+        </ul>
+
+        <a href="https://wa.me/5586998059094?text=Ol%C3%A1%2C%20Concei%C3%A7%C3%A3o!%20Quero%20garantir%20minha%20vaga%20na%20Turma%20Fundadora%20de%20Naturopatia%20Cl%C3%ADnica%20(600h)." target="_blank" rel="noopener noreferrer" class="btn" style="width: 100%; font-size: 1.05rem;">
+          Quero Garantir Minha Vaga pelo WhatsApp
+        </a>
+        <p class="guarantee-note">
+          Pagamento seguro processado pela Eduzz &bull; Garantia incondicional de 7 dias
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perguntas Frequentes -->
+  <section>
+    <div class="container" style="max-width: 820px;">
+      <div class="section-title">
+        <span class="eyebrow">Tire suas dúvidas</span>
+        <h2>Perguntas Frequentes (FAQ)</h2>
+      </div>
+
+      <div class="faq-item active">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>1. Preciso ter formação na área da saúde para fazer o curso?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Não. A formação foi estruturada especialmente para iniciantes que desejam começar do absoluto zero, ensinando desde os fundamentos básicos de anatomia, fisiologia e ética até a condução completa dos atendimentos.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>2. O certificado de 600 horas é válido para atuar profissionalmente?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Sim. Trata-se de um Curso Livre de Capacitação Profissional amparado pela Lei nº 9.394/1996 (LDB) e pelo Decreto Presidencial nº 5.154/2004. Com o certificado de 600h, você pode atuar como Terapeuta Naturopata (CBO 3221-25), abrir seu espaço terapêutico, formalizar-se como MEI e atender de forma complementar e educativa.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>3. E se eu não puder participar dos encontros ao vivo no horário marcado?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Todos os encontros quinzenais realizados via Zoom/Google Meet são gravados e disponibilizados na área de membros (Nutror) em até 48 horas, para que você possa assistir quando quiser.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>4. Por quanto tempo terei acesso às aulas e materiais?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Você terá 24 meses (2 anos) de acesso integral à plataforma Nutror, permitindo estudar as 600 horas com tranquilidade e conciliar os estudos com sua rotina atual.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>5. Como funciona a garantia de 7 dias?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          Conforme o Código de Defesa do Consumidor, você tem 7 dias corridos após a confirmação da compra para explorar a plataforma e as primeiras aulas. Se decidir não continuar, basta solicitar o reembolso integral diretamente pela Eduzz.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="legal-box">
+        <strong>Aviso Legal e Base Normativa:</strong> Curso Livre de Capacitação Profissional em Naturopatia Clínica (modalidade EAD – 600 horas), amparado pela Lei Federal nº 9.394/1996 (Lei de Diretrizes e Bases da Educação Nacional) e pelo Decreto Presidencial nº 5.154/2004. Este curso tem caráter de educação profissional de nível básico (modalidade livre), não possui vínculo ou reconhecimento do Ministério da Educação (MEC), não equivale a graduação, pós-graduação ou curso técnico, e não habilita para diagnósticos nosológicos ou prescrição de medicamentos alopáticos privativos de profissões regulamentadas.
+      </div>
+      <div class="footer-bottom">
+        <p><strong>Instituto Essence</strong> &bull; Coordenação: Conceição Veloso &bull; WhatsApp: (86) 99805-9094</p>
+        <p style="margin-top: 6px;">&copy; 2026 Instituto Essence. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
